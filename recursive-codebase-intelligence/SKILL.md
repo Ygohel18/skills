@@ -105,6 +105,7 @@ Maintain a stack-agnostic project memory in `.agent/` so future sessions resume 
   *(10 learning sources, implementation engine, stack-aware test/lint/type/build loop, incremental architecture)*
 - **Mode 3 & `.agent/` Memory Schemas:** [`references/persistent-memory-and-loop.md`](references/persistent-memory-and-loop.md)
   *(Exact file templates, task ID lifecycle, deduplication, retry limits)*
+- **Dedicated High-Depth Feature Mining:** For deep post-goal product/workflow gap analysis and `FEAT-XXX` specs, pair with [`autonomous-feature-discovery`](../autonomous-feature-discovery/SKILL.md).
 
 ---
 
