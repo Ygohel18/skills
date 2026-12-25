@@ -10,6 +10,7 @@ These skills give AI coding agents operational checklists, security guardrails, 
 
 | Skill | Description | Primary Triggers |
 |---|---|---|
+| [`aaa-threejs-realism`](./aaa-threejs-realism) | 12-module AAA PBR, shader, lighting, shadow, bloom, and ACES tone-mapping spec for Three.js/WebGL and Blender 4.5. | `threejs realism`, `PBR`, `normal mapping`, `roughness map`, `ACES tone mapping` |
 | [`accessibility-audit`](./accessibility-audit) | Audit web UI against WCAG 2.2 AA, ARIA APG patterns, 4.5:1 contrast, and keyboard navigation. | `a11y audit`, `WCAG compliant`, `add ARIA`, `screen reader` |
 | [`agent-skills-authoring`](./agent-skills-authoring) | Meta-skill for authoring, structuring, and validating new agent skills against the specification. | `author a skill`, `create skill`, `SKILL.md spec` |
 | [`api-design`](./api-design) | Design REST & GraphQL contracts, RFC 9457 error models, status codes, pagination, and OpenAPI specs. | `design an API`, `add endpoint`, `review API contract`, `REST vs GraphQL` |

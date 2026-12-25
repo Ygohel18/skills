@@ -1,0 +1,32 @@
+{
+  "skill_name": "aaa-threejs-realism",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My lunar habitat GLB looks flat and plastic under sunlight in Three.js even though it has a white painted material. How should I upgrade the noise, normal blending, roughness, AO, and ACES pipeline without washing out white panels or double-darkening seams?",
+      "expected_output": "Applies Modules 01, 02, 03, 04, 05, 09, 11, and 12 with independent albedo/roughness/normal noise fields, RNM normal blending (not raw RGB add), non-color ORM/normal maps, double-darkening guard when baked glTF AO is present, tight shadow frustum/bias, physical Schlick Fresnel, tight-threshold HDR bloom, single-pass ACESFilmicToneMapping, and leaves water caustics/volumetric fog disabled for dry vacuum.",
+      "files": [
+        "exports/threejs_realism_pipeline.ts",
+        "scripts/pbr_texture_gen.py"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "We are building an indoor hydroponic bay (wet floor, nutrient pool, frosted LED diffusers, recessed steel walkway) in Three.js. Enable the right realism modules without putting fake subsurface scattering on steel or adding static neon rim outlines.",
+      "expected_output": "Selectively enables Module 06 SSS/transmission only on frosted diffusers/leaves (never steel/concrete), opts into Module 07 planar reflections with oblique clip & recursion guard, Module 08 procedural water caustics with depth attenuation (documented as approximation), Module 10 humid volumetric haze profile, and physical Schlick Fresnel instead of static cartoon rim outlines.",
+      "files": [
+        "exports/threejs_realism_pipeline.ts"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit our Blender PBR texture generator and localized Cycles AO baker to make sure our baked maps follow AAA linear color management, unit-length normal maps, independent multi-algorithm noise, and non-overlapping AO rules before exporting to Three.js.",
+      "expected_output": "Uses Perlin/fBm/Worley/domain-warp with independent seeds across albedo, roughness, and height/normal channels, keeps color maps sRGB and data maps Non-Color, normalizes baked tangent-space normal maps to unit length, tags baked AO metadata so Three.js avoids double-darkening, and keeps Stage 1-5 geometry budgets (<25k tris) intact.",
+      "files": [
+        "scripts/pbr_texture_gen.py",
+        "scripts/bake_localized_wear.py",
+        "scripts/blender_postprocess.py"
+      ]
+    }
+  ]
+}
